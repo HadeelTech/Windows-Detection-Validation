@@ -1,86 +1,65 @@
-### Windows Detection Engineering Lab
+# A Windows Detection Engineering and Rule Evaluation Project.
 
-WinDetect-Lab is a hands-on Windows detection engineering project focused on collecting endpoint telemetry, analyzing Windows security events, and evaluating detection rules in a controlled virtual environment.
+## Overview
 
-The project aims to build a structured workflow for examining system activity, validating detection logic, and assessing the quality of security event detection.
+Windows Detection Validation is a hands-on cybersecurity project that explores how Windows endpoint activity can be monitored, analyzed, and evaluated using detection rules.
 
-## Project Objectives
+The project combines Sysmon telemetry, Hayabusa log analysis, and a Python-based validation runner to test detection logic against controlled Windows activity.
 
-- Collect endpoint telemetry using Sysmon and Windows audit policies.
-- Analyze Windows event logs using Hayabusa.
-- Develop and test detection rules for selected Windows activity.
-- Build Python components to organize test execution and evaluate detection results.
-- Generate structured reports to document findings and detection performance.
+## Key Features
 
-## Technology Stack
+- Windows endpoint telemetry collection using Sysmon.
+- Windows Event Log analysis with Hayabusa.
+- Detection rule testing and validation.
+- Controlled test scenarios for selected Windows activities.
+- Evaluation of detection results, including false positives and false negatives.
+- Python-based automation for test execution and reporting.
 
-| Technology | Purpose |
+## Tools & Technologies
+
+| Tool | Purpose |
 |---|---|
-| Windows 11 | Lab operating system |
-| VirtualBox | Virtualized test environment |
-| Sysmon | Endpoint telemetry collection |
-| Hayabusa | Windows event log analysis |
+| Windows 11 | Test environment |
+| VirtualBox | Virtualization |
+| Sysmon | Endpoint monitoring |
+| Hayabusa | Log analysis and rule execution |
 | Sigma | Detection rule format |
-| Python 3.12 | Automation and evaluation |
+| Python | Validation automation |
 | Pytest | Automated testing |
-| Git | Version control |
 
-## Project Workflow
+## Workflow
 
-The intended workflow is:
-
-1. Generate controlled activity inside the Windows lab.
-2. Collect relevant events through Sysmon and Windows audit logs.
-3. Preserve and analyze event logs using Hayabusa.
-4. Evaluate detection results against expected outcomes.
-5. Use Python to organize test cases and calculate evaluation metrics.
-6. Produce structured reports documenting the results.
-
-## Current Implementation Status
-
-The project is currently in the environment setup and initial validation stage.
-
-Completed:
-- Prepared a Windows 11 virtual machine.
-- Installed and configured Sysmon.
-- Enabled the required Windows audit policy.
-- Prepared the Python development environment.
-- Installed Hayabusa and successfully tested initial log metadata parsing.
-
-In Progress:
-- Validating selected Windows event scenarios.
-- Testing detection rule execution.
-- Developing the Python-based evaluation workflow.
-
-## Planned Evaluation Metrics
-
-The evaluation workflow is intended to use:
-
-- True Positives (TP)
-- False Positives (FP)
-- True Negatives (TN)
-- False Negatives (FN)
-- Precision
-- Recall
-- Specificity
-- F1-score
-
-Metrics will be reported alongside the underlying counts and test conditions.
-
-## Repository Structure
-
-The repository will contain project source code, configuration templates, detection rules, tests, and documentation.
-
-Local virtual environments, external tool binaries, raw event logs, virtual machine files, and generated sensitive data are excluded from version control.
-
-## Lab Safety and Data Handling
-
-All testing is intended to take place in a controlled virtual environment using systems and resources under the project owner's authorization.
-
-Raw event logs may contain usernames, file paths, IP addresses, and other environment-specific information. Such data must be reviewed and sanitized before sharing.
+```text
+Windows Activity
+       ↓
+Sysmon & Security Logs
+       ↓
+EVTX Log Collection
+       ↓
+Hayabusa Analysis
+       ↓
+Detection Results
+       ↓
+Python Validation
+       ↓
+Evaluation & Reports
+```
 
 ## Project Status
 
-**Status:** In Development
+**In Development**
 
-This repository documents the implementation process and validated project components as development progresses.
+- [x] Windows lab environment setup
+- [x] Sysmon installation and configuration
+- [x] Python development environment setup
+- [x] Hayabusa installation and initial log parsing
+- [ ] Detection scenario implementation
+- [ ] Detection rule validation
+- [ ] Python validation runner
+- [ ] Automated evaluation and reporting
+
+## Scope
+
+This project focuses on controlled Windows detection experiments and rule evaluation. It is not intended to replace enterprise SIEM or EDR platforms.
+
+All testing is conducted in an authorized virtual lab environment.
